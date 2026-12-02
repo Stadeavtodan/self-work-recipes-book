@@ -16,7 +16,7 @@ function RecipesPage() {
             setError('')
             try {
                 const data = await getRecipes()
-                setStudents(data.users)
+                setRecipes(data.recipes)
                 setTotal(data.total)
             } catch (e) {
                 setError(e.message)
@@ -25,7 +25,7 @@ function RecipesPage() {
             }
         }
         load()
-    })
+    }, [])
 
     return(
         <>
@@ -35,7 +35,7 @@ function RecipesPage() {
             {!loading && !error && (
                 <>
                     <p className="mb-4 has-text-grey">
-                        {q ? `За запитом «${q}» знайдено: ${total}` : `Усього студентів: ${total}`}
+                        {`Усього студентів: ${total}`}
                     </p>
 
                     {recipes.length === 0 ? (
