@@ -1,4 +1,14 @@
+import { useEffect, useState } from 'react'
+import RecipeList from '../../components/RecipeList/RecipeList'
+import Loader from '../../components/Loader/Loader'
+import ErrorMessage from '../../components/ErrorMessage/ErrorMessage'
+
 function RecipesPage() {
+    const [recipes, setRecipes] = useState([])
+    const [total, setTotal] = useState(0)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
+
     return(
         <>
             {loading && <Loader text="Завантажуємо студентів…" />}
@@ -13,7 +23,7 @@ function RecipesPage() {
                     {recipes.length === 0 ? (
                         <div className="notification is-warning is-light">Нікого не знайдено.</div>
                     ) : (
-                        <StudentList students={recipes} />
+                        <RecipeList recipes={recipes} />
                     )}
                 </>
             )}
