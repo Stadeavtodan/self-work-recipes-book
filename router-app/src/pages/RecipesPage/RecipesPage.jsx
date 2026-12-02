@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { getRecipes, PAGE_SIZE } from '../../api/recipesApi'
 import RecipeList from '../../components/RecipeList/RecipeList'
 import Loader from '../../components/Loader/Loader'
 import ErrorMessage from '../../components/ErrorMessage/ErrorMessage'
@@ -8,6 +9,23 @@ function RecipesPage() {
     const [total, setTotal] = useState(0)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
+
+    useEffect(() => {
+        async function load() {
+            setLoading(true)
+            setError('')
+            try {
+                const data = await getRecipes()
+                setStudents(data.users)
+                setTotal(data.total)
+            } catch (e) {
+                setError(e.message)
+            } finally {
+                setLoading(false)
+            }
+        }
+        load()
+    })
 
     return(
         <>
