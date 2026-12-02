@@ -182,3 +182,8 @@
     border-right-color: var(--border);
   }
 }
+
+.recipe-card .card-image img {
+  height: 180px;
+  object-fit: cover;   /* обрізає, а не розтягує */
+}
